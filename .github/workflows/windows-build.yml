@@ -1,0 +1,46 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout MultiCraft
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Clone IrrlichtMt
+        run: |
+          if (!(Test-Path "lib/irrlichtmt")) {
+            git clone --depth 1 https://github.com/minetest/irrlicht.git lib/irrlichtmt
+          }
+
+      - name: Install Dependencies via vcpkg
+        run: |
+          vcpkg install zlib zstd curl[winssl] openal-soft libvorbis libogg libjpeg-turbo sqlite3 freetype luajit gmp jsoncpp opengl-registry sdl2 --triplet x64-windows
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DRUN_IN_PLACE=TRUE `
+            -DBUILD_CLIENT=TRUE `
+            -DBUILD_SERVER=FALSE `
+            -DENABLE_GETTEXT=OFF `
+            -DENABLE_CURSES=OFF
+
+      - name: Compile
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultiCraft-Windows-EXE
+          path: bin/Release/*.exe
