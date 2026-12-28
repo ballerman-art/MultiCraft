@@ -18,7 +18,7 @@ jobs:
       - name: Clone IrrlichtMt
         run: |
           if (!(Test-Path "lib/irrlichtmt")) {
-            git clone --depth 1 https://github.com lib/irrlichtmt
+            git clone --depth 1 https://github.com/minetest/irrlicht.git lib/irrlichtmt
           }
 
       - name: Install Dependencies via vcpkg
