@@ -18,7 +18,7 @@ jobs:
       - name: Clone IrrlichtMt
         run: |
           if (!(Test-Path "lib/irrlichtmt")) {
-            git clone --depth 1 https://github.com/minetest/irrlicht.git lib/irrlichtmt
+            git clone --depth 1 https://github.com lib/irrlichtmt
           }
 
       - name: Install Dependencies via vcpkg
@@ -27,7 +27,7 @@ jobs:
 
       - name: Configure CMake
         run: |
-          cmake -B build -G "Visual Studio 17 2022" -A x64 `
+          cmake -B build -A x64 `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
             -DCMAKE_BUILD_TYPE=Release `
             -DRUN_IN_PLACE=TRUE `
