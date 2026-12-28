@@ -23,7 +23,7 @@ jobs:
 
       - name: Install Dependencies via vcpkg
         run: |
-          vcpkg install zlib zstd curl[winssl] openal-soft libvorbis libogg libjpeg-turbo sqlite3 freetype luajit gmp jsoncpp opengl-registry sdl2 --triplet x64-windows
+          vcpkg install zlib zstd curl[schannel] openal-soft libvorbis libogg libjpeg-turbo sqlite3 freetype luajit gmp jsoncpp opengl-registry sdl2 --triplet x64-windows
 
       - name: Configure CMake
         run: |
